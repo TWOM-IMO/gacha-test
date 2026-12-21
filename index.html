@@ -1,0 +1,350 @@
+TWOM 装備オプション鑑定ガチャ
+
+:root{--bg:#090d16;--card:#131b2e;--sub:#0d1322;--bd:#26334d;--txt:#f8fafc;--mut:#94a3b8;--acc:#3b82f6;--gold:#f59e0b;--pur:#a855f7;--grn:#10b981;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding:14px;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto}
+header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+header h1{font-size:1.45rem;margin-bottom:4px}
+header p{color:var(--mut);font-size:.85rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1.2fr 1.8fr;gap:10px;margin-bottom:12px}
+@media(max-width:720px){.fgrid{grid-template-columns:1fr}}
+label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:3px}
+select,input[type=text]{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--sub);color:#fff;font-size:.92rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{flex:1;min-width:120px;padding:11px 14px;border:none;border-radius:8px;font-size:.92rem;font-weight:bold;cursor:pointer;color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.b-pri{background:var(--acc)}.b-gld{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.b-snp{background:linear-gradient(135deg,#ec4899,#8b5cf6)}.b-red{background:var(--red)}
+.b-sec{background:#26334d;flex:0 1 auto;min-width:100px}
+.sbox{background:var(--sub);border:1px solid #3b2d5e;border-radius:10px;padding:12px;margin-top:12px}
+.sconds{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:8px 0 10px}
+.citem{background:var(--card);padding:7px 9px;border-radius:8px;border:1px solid var(--bd)}
+.citem span{display:block;font-size:.78rem;color:var(--mut);margin-bottom:3px}
+.sinfo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.85rem;margin-bottom:10px;padding:7px 10px;background:rgba(139,92,246,.12);border-radius:6px}
+.sinfo strong{color:#e879f9}
+.sstat{margin-top:8px;font-size:.88rem;color:var(--gold);font-weight:bold}
+.sbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--sub);padding:9px 12px;border-radius:8px;margin-top:12px;font-size:.85rem}
+.sbar strong{color:var(--gold);font-size:1rem}
+.toggles{display:flex;gap:12px;flex-wrap:wrap}
+.toggles label{display:flex;align-items:center;gap:5px;color:var(--txt);cursor:pointer;font-size:.85rem;margin:0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.rcard{background:var(--sub);border:1px solid var(--bd);border-radius:10px;padding:12px;position:relative;overflow:hidden;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.rcard.high{border:1.5px solid var(--pur);box-shadow:0 0 14px rgba(168,85,247,.3);background:linear-gradient(180deg,#1b132e,#0d1322)}
+.rcard.god{border:2px solid transparent;background:linear-gradient(#1a160c,#0d1322) padding-box,linear-gradient(135deg,#ff0080,#ff8c00,#ffd700,#00ff88,#00bfff,#a855f7) border-box;box-shadow:0 0 22px rgba(245,158,11,.45)}
+.badge{display:inline-block;font-size:.7rem;font-weight:bold;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+.bg-god{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
+.bg-high{background:var(--pur);color:#fff}
+.bg-snp{background:var(--grn);color:#000;margin-left:4px}
+.bg-nrm{background:#26334d;color:var(--mut)}
+.ititle{font-weight:bold;font-size:.94rem;margin-bottom:6px}
+.sline{display:flex;justify-content:space-between;font-size:.85rem;padding:2px 0;border-bottom:1px dashed #1e293b}
+.sval{font-weight:bold;color:var(--grn)}.sval.zero{color:var(--mut);font-weight:normal}.sval.max{color:var(--gold)}
+.pnote{font-size:.72rem;color:var(--mut);margin-top:6px;text-align:right}
+.rtwrap{margin-top:12px;display:none}.rtwrap.open{display:block}
+.rgrp{margin-bottom:12px}.rgrp h4{color:var(--acc);margin-bottom:5px;font-size:.88rem}
+.rchips{display:flex;flex-wrap:wrap;gap:5px}
+.rchip{background:var(--sub);border:1px solid var(--bd);padding:2px 7px;border-radius:5px;font-size:.76rem}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+#fx.ah{opacity:1;background:radial-gradient(circle,rgba(168,85,247,.38),rgba(9,13,22,.78))}
+#fx.ag{opacity:1;background:radial-gradient(circle,rgba(255,215,0,.48),rgba(236,72,153,.38),rgba(9,13,22,.88));animation:shk .4s}
+@keyframes shk{0%,100%{transform:translate(0)}25%{transform:translate(-5px,4px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-4px,-3px)}}
+.cutin{padding:20px 36px;border-radius:14px;text-align:center;transform:scale(.75);transition:transform .25s}
+#fx.ah .cutin,#fx.ag .cutin{transform:scale(1)}
+.c-god{background:linear-gradient(135deg,rgba(20,15,5,.95),rgba(45,15,35,.95));border:3px solid #ffd700;box-shadow:0 0 45px rgba(255,215,0,.8)}
+.c-high{background:rgba(25,15,45,.95);border:2px solid #a855f7;box-shadow:0 0 30px rgba(168,85,247,.7)}
+.csub{font-size:.85rem;letter-spacing:.18em;font-weight:bold;margin-bottom:4px}
+.c-god .csub{color:#ffd700}.c-high .csub{color:#d8b4fe}
+.cmain{font-size:1.7rem;font-weight:900;color:#fff}.cdet{font-size:.9rem;color:#f8fafc;margin-top:5px}
+
+
+
+
+TWOM 装備オプション鑑定ガチャCom2uS公式確率表準拠 ／ 装備検索・サウンド演出・狙い撃ち対応
+装備カテゴリすべて表示（全74種）武器すべて（剣・拳・弓・杖）┗ 剣・短剣┗ ナックル┗ 弓┗ 杖・ワンド防具（鎧・ローブ）
+装備名検索（日・英）
+鑑定する装備（該当: 0件）
+
+
+1回 鑑定
+10連 鑑定
+確率表
+リセット
+
+
+🎯 狙い撃ちモード（指定値が出るまで自動連続鑑定）
+
+理論出現率: -期待回数: -
+狙い撃ち開始（最大10万回）停止
+
+
+
+総回数: 0 ／ 神引き: 0 ／ 大当たり: 0
+ ✨ 当たり演出 🔊 効果音
+
+
+
+鑑定履歴（最新50件）
+
+
+let actx=null;
+function playSnd(type){
+if(!document.getElementById("sndOn").checked)return;
+try{
+if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+if(actx.state==="suspended")actx.resume();
+const now=actx.currentTime;
+const tone=(f,t,d,v,tp="triangle")=>{
+const o=actx.createOscillator(),g=actx.createGain();
+o.type=tp;o.frequency.setValueAtTime(f,now+t);
+g.gain.setValueAtTime(v,now+t);g.gain.exponentialRampToValueAtTime(0.001,now+t+d);
+o.connect(g);g.connect(actx.destination);o.start(now+t);o.stop(now+t+d);
+};
+if(type==="normal"){tone(523.25,0,0.08,0.08,"sine");tone(659.25,0.05,0.1,0.08,"sine");}
+else if(type==="high"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i0.07,0.35,0.14));}
+else if(type==="god"){
+[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>tone(f,i0.06,0.55,0.16,"sawtooth"));
+[523.25,659.25,783.99,1046.5].forEach(f=>tone(f,0.38,0.85,0.13,"triangle"));
+}
+}catch(e){}
+}
+const T={
+SV:[[0,91.466],[1,2.176],[2,2.689],[3,2.176],[4,1.107],[5,0.334],[6,0.052]],
+SG:[[0,80.795],[1,2.211],[2,4.315],[3,5.386],[4,4.315],[5,2.211],[6,0.663],[7,0.104]],
+SR:[[0,80.107],[1,0.666],[2,2.197],[3,4.322],[4,5.41],[5,4.322],[6,2.197],[7,0.666],[8,0.113]],
+SD:[[0,80.016],[1,0.105],[2,0.668],[3,2.211],[4,4.315],[5,5.386],[6,4.315],[7,2.211],[8,0.668],[9,0.105]],
+SW:[[0,80.016],[2,0.105],[3,0.668],[4,2.211],[5,4.315],[6,5.386],[7,4.315],[8,2.211],[9,0.668],[10,0.105]],
+SK:[[0,79.91],[3,0.108],[4,0.672],[5,2.206],[6,4.351],[7,5.416],[8,4.351],[9,2.206],[10,0.672],[11,0.108]],
+SB:[[0,60],[4,0.162],[5,1.006],[6,3.901],[7,8.813],[8,12.236],[9,8.813],[10,3.901],[11,1.006],[12,0.162]],
+SO:[[2,7.421],[3,20.435],[4,35.061],[5,20.435],[6,11.141],[7,4.369],[8,1.138]],
+SI:[[5,12.605],[6,11.341],[7,14.053],[8,30.793],[9,14.053],[10,11.341],[11,4.405],[12,1.147],[13,0.262]],
+SA:[[0,39.965],[5,0.268],[6,3.721],[7,14.687],[8,22.683],[9,14.687],[10,3.721],[11,0.268]],
+SP:[[3,24.962],[4,50.076],[5,24.962]],
+HV:[[0,11.07],[1,8.212],[2,10.951],[3,12.924],[4,13.686],[5,12.924],[6,10.951],[7,8.212],[8,5.408],[9,3.155],[10,1.575],[11,0.653],[12,0.279]],
+HG:[[0,19.282],[1,10.951],[2,12.924],[3,13.686],[4,12.924],[5,10.951],[6,8.212],[7,5.408],[8,3.155],[9,1.575],[10,0.653],[11,0.279]],
+HW:[[0,5.662],[1,5.408],[2,8.212],[3,10.951],[4,12.924],[5,13.686],[6,12.924],[7,10.951],[8,8.212],[9,5.408],[10,3.155],[11,1.575],[12,0.653],[13,0.279]],
+HI:[[0,8.348],[1,6.512],[2,8.451],[3,11.524],[4,14.889],[5,14.889],[6,10.524],[7,8.451],[8,6.512],[9,4.468],[10,3.025],[11,1.475],[12,0.653],[13,0.279]],
+HC:[[0,2.507],[1,3.155],[2,5.408],[3,8.212],[4,10.951],[5,12.924],[6,13.686],[7,12.924],[8,10.951],[9,8.212],[10,5.408],[11,3.155],[12,1.575],[13,0.653],[14,0.279]],
+HH:[[3,0.523],[4,3.294],[5,11.01],[6,21.698],[7,26.95],[8,21.698],[9,11.01],[10,3.294],[11,0.523]],
+HO:[[0,60],[7,24.146],[8,10.291],[9,4.423],[10,1.14]],
+CK:[[0,70],[1,18.455],[2,6.063],[3,3.24],[4,1.661],[5,0.499],[6,0.082]],
+CB:[[0,60],[1,21.619],[2,8.901],[3,6.491],[4,2.215],[5,0.666],[6,0.108]],
+CO:[[0,60],[1,21.81],[2,10.126],[3,4.48],[4,2.422],[5,1.162]],
+CI:[[0,7.975],[1,20.484],[2,32.519],[3,20.484],[4,7.975],[5,5.649],[6,3.505],[7,1.147],[8,0.262]],
+CN:[[0,82.964],[1,4.34],[2,5.39],[3,4.34],[4,2.202],[5,0.659],[6,0.105]],
+CA:[[0,40],[1,39.643],[2,12.126],[3,4.48],[4,2.222],[5,1.062],[6,0.352],[7,0.115]],
+CH:[[0,36.525],[1,26.95],[2,21.698],[3,11.01],[4,3.294],[5,0.523]],
+CD:[[0,14.827],[1,21.698],[2,26.95],[3,21.698],[4,11.01],[5,3.294],[6,0.523]],
+CS:[[0,14.532],[1,33.588],[2,33.588],[3,10.878],[4,5.505],[5,1.647],[6,0.262]],
+CM:[[0,12.76],[1,29.051],[2,29.051],[3,15.885],[4,7.939],[5,3.605],[6,1.447],[7,0.262]],
+CC:[[2,39.114],[3,40.81],[4,12.513],[5,6.423],[6,1.14]],
+CF:[[1,7.975],[2,20.484],[3,32.519],[4,20.484],[5,7.975],[6,5.649],[7,3.505],[8,1.147],[9,0.262]],
+DC:[[0,90.032],[1,0.34],[2,1.101],[3,2.157],[4,2.72],[5,2.157],[6,1.101],[7,0.34],[8,0.052]],
+DH:[[0,80.107],[1,0.666],[2,2.197],[3,4.322],[4,5.41],[5,4.322],[6,2.197],[7,0.666],[8,0.113]],
+DB:[[0,59.98],[1,0.212],[2,1.326],[3,4.37],[4,8.704],[5,10.796],[6,8.704],[7,4.37],[8,1.326],[9,0.212]],
+DD:[[0,59.98],[2,0.212],[3,1.326],[4,4.37],[5,8.704],[6,10.796],[7,8.704],[8,4.37],[9,1.326],[10,0.212]],
+DW:[[0,70],[3,0.159],[4,0.993],[5,3.3],[6,6.503],[7,8.09],[8,6.503],[9,3.3],[10,0.993],[11,0.159]],
+DI:[[0,60],[3,0.162],[4,1.006],[5,3.901],[6,8.813],[7,12.236],[8,8.813],[9,3.901],[10,1.006],[11,0.162]],
+DP:[[0,60],[7,18.437],[8,13.132],[9,7.291],[10,1.14]],
+DF:[[6,5.505],[7,11.341],[8,17.853],[9,29.193],[10,17.853],[11,11.341],[12,5.505],[13,1.147],[14,0.262]],
+MS:[[0,79.91],[1,9.762],[2,5.342],[3,3.206],[4,1.672],[5,0.108]],
+MI:[[0,60],[1,30.99],[2,5.655],[3,2.203],[4,0.992],[5,0.16]],
+MC:[[0,60],[1,30.436],[2,8.423],[3,1.141]],
+MF:[[0,13.142],[1,34.558],[2,23.998],[3,16.475],[4,8.01],[5,3.294],[6,0.523]],
+RG:[[0,74.682],[1,10.8],[2,8.609],[3,4.382],[4,1.321],[5,0.206]],
+RE:[[0,67.778],[1,4.357],[2,5.151],[3,5.504],[4,5.151],[5,4.357],[6,3.282],[7,2.175],[8,1.259],[9,0.615],[10,0.26],[11,0.111]],
+RA:[[9,1.567],[10,22.903],[11,51.06],[12,22.903],[13,1.567]],
+RF:[[13,1.567],[14,22.903],[15,51.06],[16,22.903],[17,1.567]],
+WT:[[0,69.851],[1,25.16],[2,3.985],[3,1.004]]
+};
+const WI=s=>[[s,4.095],[s+1,13.264],[s+2,30.892],[s+3,30.892],[s+4,13.264],[s+5,4.095],[s+6,2.224],[s+7,1.032],[s+8,0.242]];
+const ITEMS=[
+{id:"viking",name:"バイキングソード (Viking Sword)",cat:"sword",stats:[{name:"STR",table:T.SV},{name:"命中率",table:T.HV}]},
+{id:"gladius",name:"グラディウス (Gladius)",cat:"sword",stats:[{name:"STR",table:T.SG},{name:"命中率",table:T.HG}]},
+{id:"plat_rapier",name:"プラチナレイピア (Platinum Rapier)",cat:"sword",stats:[{name:"STR",table:T.SP},{name:"クリティカル",table:[[1,12.481],[2,75.038],[3,12.481]]},{name:"命中率",table:T.SP}]},
+{id:"rapier",name:"レイピア (Rapier)",cat:"sword",stats:[{name:"STR",table:T.SR},{name:"命中率",table:T.HG}]},
+{id:"rune_blade",name:"ルーンブレード (Rune Blade)",cat:"sword",stats:[{name:"STR",table:T.SR},{name:"命中率",table:T.HV},{name:"属性耐性",table:[[0,50.012],[2,0.139],[3,0.325],[4,0.8],[5,1.568],[6,2.72],[7,4.108],[8,5.44],[9,6.482],[10,6.824],[11,6.482],[12,5.44],[13,4.108],[14,2.72],[15,1.568],[16,0.8],[17,0.325],[18,0.139]]}]},
+{id:"darksteel_sw",name:"ダークスチールソード (Darksteel Sword)",cat:"sword",stats:[{name:"STR",table:T.SD},{name:"命中率",table:T.HV}]},
+{id:"war_sword",name:"ウォーソード (War Sword)",cat:"sword",stats:[{name:"STR",table:T.SW},{name:"命中率",table:T.HW}]},
+{id:"kaisor",name:"カイザーソード (Kaisor Sword)",cat:"sword",stats:[{name:"STR",table:T.SK},{name:"命中率",table:T.HW},{name:"クリティカル",table:T.CK}]},
+{id:"guillotine",name:"ギロチン (Guillotine)",cat:"sword",stats:[{name:"STR",table:T.SK},{name:"命中率",table:T.HW},{name:"クリティカル",table:T.CK}]},
+{id:"burning_blade",name:"バーニングブレード (Burning Blade)",cat:"sword",stats:[{name:"STR",table:T.SB},{name:"命中率",table:T.HW},{name:"クリティカル",table:T.CB}]},
+{id:"oblivion_edge",name:"忘却の刃 (Edge of Oblivion)",cat:"sword",stats:[{name:"STR",table:T.SO},{name:"クリティカル",table:T.CO},{name:"命中率",table:T.HO}]},
+{id:"inquisition",name:"インクイジション (Inquisition)",cat:"sword",stats:[{name:"STR",table:T.SI},{name:"命中率",table:T.HI},{name:"クリティカル",table:T.CI}]},
+{id:"storm_whip",name:"ストームウィップ (Storm Whip)",cat:"knuckle",stats:[{name:"STR",table:T.SV},{name:"命中率",table:T.HV}]},
+{id:"iron_fist",name:"アイアンフィスト (Iron Fist)",cat:"knuckle",stats:[{name:"STR",table:T.SG},{name:"命中率",table:T.HG}]},
+{id:"glacia",name:"グレイシア (Glacia)",cat:"knuckle",stats:[{name:"STR",table:T.SP},{name:"クリティカル",table:[[1,12.481],[2,75.038],[3,8.505],[4,3.976]]},{name:"命中率",table:T.SP}]},
+{id:"stormbreaker",name:"ストームブレイカー (Stormbreaker)",cat:"knuckle",stats:[{name:"STR",table:T.SR},{name:"クリティカル",table:T.CN},{name:"命中率",table:T.HG}]},
+{id:"fang_dusk",name:"黄昏の牙 (Fang of Dusk)",cat:"knuckle",stats:[{name:"STR",table:T.SR},{name:"クリティカル",table:T.CN},{name:"命中率",table:T.HV}]},
+{id:"thundersteel",name:"サンダースチール (Thundersteel)",cat:"knuckle",stats:[{name:"STR",table:T.SD},{name:"クリティカル",table:T.CN},{name:"命中率",table:T.HV}]},
+{id:"war_knuckle",name:"ウォーナックル (War Knuckle)",cat:"knuckle",stats:[{name:"STR",table:T.SW},{name:"クリティカル",table:T.CN},{name:"命中率",table:T.HW}]},
+{id:"shatter_fist",name:"シャッターフィスト (Shatter Fist)",cat:"knuckle",stats:[{name:"STR",table:T.SK},{name:"クリティカル",table:T.CK},{name:"命中率",table:T.HW}]},
+{id:"frost_claw",name:"フロストクロー (Frost Claw)",cat:"knuckle",stats:[{name:"STR",table:T.SK},{name:"クリティカル",table:T.CK},{name:"命中率",table:T.HW}]},
+{id:"unyielding",name:"アンイールディング (Unyielding)",cat:"knuckle",stats:[{name:"STR",table:T.SB},{name:"クリティカル",table:T.CB},{name:"命中率",table:T.HW}]},
+{id:"abyssal",name:"深淵の破片 (Abyssal Fragment)",cat:"knuckle",stats:[{name:"STR",table:T.SA},{name:"クリティカル",table:T.CA},{name:"命中率",table:T.HW}]},
+{id:"eternity",name:"エタニティ (Eternity)",cat:"knuckle",stats:[{name:"STR",table:T.SI},{name:"クリティカル",table:T.CI},{name:"命中率",table:T.HI}]},
+{id:"classic_bow",name:"クラシックボウ (Classic Bow)",cat:"bow",stats:[{name:"DEX",table:T.DC},{name:"命中率",table:T.HC}]},
+{id:"hunter_bow",name:"ハンターボウ (Hunter Bow)",cat:"bow",stats:[{name:"命中率",table:T.HH},{name:"DEX",table:T.DH}]},
+{id:"wings_wing",name:"ウィングズウィング (Wing's Wing)",cat:"bow",stats:[{name:"DEX",table:[[3,75.514],[4,24.486]]},{name:"クリティカル",table:[[2,12.481],[3,75.038],[4,12.481]]},{name:"命中率",table:[[2,24.962],[3,50.076],[4,24.962]]}]},
+{id:"horn_bow",name:"ホーンボウ (Horn Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CH},{name:"DEX",table:T.DH}]},
+{id:"battle_bow",name:"バトルボウ (Battle Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CH},{name:"DEX",table:T.DB},{name:"HP",table:[[0,60.045],[2,0.11],[3,0.263],[4,0.635],[5,1.264],[6,2.176],[7,3.275],[8,4.36],[9,5.171],[10,5.447],[11,5.171],[12,4.36],[13,3.275],[14,2.176],[15,1.264],[16,0.635],[17,0.263],[18,0.11]]}]},
+{id:"dezoruba_bow",name:"デゾルバの弓 (Dezoruba's Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CD},{name:"DEX",table:T.DD},{name:"MP回復",table:T.RG}]},
+{id:"war_bow",name:"ウォーボウ (War Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CD},{name:"DEX",table:T.DW}]},
+{id:"shadow_bow",name:"シャドウボウ (Shadow Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CS},{name:"DEX",table:T.DW},{name:"移動速度",table:T.MS}]},
+{id:"crows_cry",name:"クロウズクライ (Crow's Cry)",cat:"bow",stats:[{name:"クリティカル",table:T.CS},{name:"DEX",table:T.DW},{name:"移動速度",table:T.MS}]},
+{id:"imperial_bow",name:"インペリアルボウ (Imperial Bow)",cat:"bow",stats:[{name:"クリティカル",table:T.CM},{name:"DEX",table:T.DI},{name:"移動速度",table:T.MI}]},
+{id:"corrupted_purity",name:"堕落した純潔 (Corrupted Purity)",cat:"bow",stats:[{name:"クリティカル",table:T.CC},{name:"DEX",table:T.DP},{name:"移動速度",table:T.MC}]},
+{id:"fail_not",name:"フェイルノート (Fail-Not)",cat:"bow",stats:[{name:"クリティカル",table:T.CF},{name:"DEX",table:T.DF},{name:"移動速度",table:T.MF}]},
+{id:"shaman_wand",name:"シャーマンワンド (Shaman's Wand)",cat:"wand",stats:[{name:"INT",table:[[0,0.523],[1,3.294],[2,11.01],[3,21.698],[4,26.95],[5,21.698],[6,11.01],[7,3.294],[8,0.523]]},{name:"MP",table:[[0,50.487],[1,0.79],[2,1.558],[3,2.725],[4,4.105],[5,5.448],[6,6.46],[7,6.878],[8,6.46],[9,5.448],[10,4.105],[11,2.725],[12,1.558],[13,0.79],[14,0.325]]}]},
+{id:"mystic_wand",name:"ミスティックワンド (Mystic Wand)",cat:"wand",stats:[{name:"INT",table:[[1,0.523],[2,3.294],[3,11.01],[4,21.698],[5,26.95],[6,21.698],[7,11.01],[8,3.294],[9,0.523]]},{name:"MP",table:[[0,50.156],[1,0.328],[2,0.79],[3,1.558],[4,2.725],[5,4.105],[6,5.448],[7,6.46],[8,6.878],[9,6.46],[10,5.448],[11,4.105],[12,2.725],[13,1.558],[14,0.79],[15,0.328]]}]},
+{id:"spiritual_wand",name:"スピリチュアルワンド (Spiritual Wand)",cat:"wand",stats:[{name:"INT",table:WI(2)},{name:"MP",table:[[0,50.014],[6,0.14],[7,0.328],[8,0.79],[9,1.558],[10,2.725],[11,4.105],[12,5.448],[13,6.46],[14,6.878],[15,6.46],[16,5.448],[17,4.105],[18,2.725],[19,1.558],[20,0.79],[21,0.328],[22,0.14]]}]},
+{id:"chaos_wand",name:"カオスワンド (Wand of Chaos)",cat:"wand",stats:[{name:"INT",table:WI(3)},{name:"MP",table:[[0,49.967],[11,0.14],[12,0.324],[13,0.784],[14,1.589],[15,2.689],[16,4.088],[17,5.475],[18,6.506],[19,6.843],[20,6.506],[21,5.475],[22,4.088],[23,2.689],[24,1.589],[25,0.784],[26,0.324],[27,0.14]]},{name:"HP",table:[[0,50.012],[2,0.139],[3,0.325],[4,0.8],[5,1.568],[6,2.72],[7,4.108],[8,5.44],[9,6.482],[10,6.824],[11,6.482],[12,5.44],[13,4.108],[14,2.72],[15,1.568],[16,0.8],[17,0.325],[18,0.139]]}]},
+{id:"tranquility_wand",name:"静寂の杖 (Wand of Tranquility)",cat:"wand",stats:[{name:"INT",table:WI(4)},{name:"MP",table:[[0,50.014],[16,0.14],[17,0.328],[18,0.79],[19,1.558],[20,2.725],[21,4.105],[22,5.448],[23,6.46],[24,6.878],[25,6.46],[26,5.448],[27,4.105],[28,2.725],[29,1.558],[30,0.79],[31,0.328],[32,0.14]]}]},
+{id:"hole_silence",name:"沈黙の穴 (Hole of Silence)",cat:"wand",stats:[{name:"INT",table:WI(5)},{name:"MP",table:[[0,50.014],[20,0.14],[21,0.328],[22,0.79],[23,1.558],[24,2.725],[25,4.105],[26,5.448],[27,6.46],[28,6.878],[29,6.46],[30,5.448],[31,4.105],[32,2.725],[33,1.558],[34,0.79],[35,0.328],[36,0.14]]}]},
+{id:"lightning_staff",name:"雷に打たれた杖 (Staff Stuck by Lightning)",cat:"wand",stats:[{name:"INT",table:WI(6)},{name:"MP",table:[[0,50.014],[24,0.14],[25,0.328],[26,0.79],[27,1.558],[28,2.725],[29,4.105],[30,5.448],[31,6.46],[32,6.878],[33,6.46],[34,5.448],[35,4.105],[36,2.725],[37,1.558],[38,0.79],[39,0.328],[40,0.14]]},{name:"MP回復",table:T.RG}]},
+{id:"ritual_hall",name:"儀式の広間 (Ritual Hall)",cat:"wand",stats:[{name:"INT",table:WI(6)},{name:"MP",table:[[0,50.014],[24,0.14],[25,0.328],[26,0.79],[27,1.558],[28,2.725],[29,4.105],[30,5.448],[31,6.46],[32,6.878],[33,6.46],[34,5.448],[35,4.105],[36,2.725],[37,1.558],[38,0.79],[39,0.328],[40,0.14]]},{name:"MP回復",table:T.RG}]},
+{id:"hole_destruction",name:"破壊の穴 (Hole of Destruction)",cat:"wand",stats:[{name:"INT",table:WI(7)},{name:"MP",table:[[0,49.96],[28,0.142],[29,0.325],[30,0.793],[31,1.576],[32,2.695],[33,4.107],[34,5.475],[35,6.48],[36,6.854],[37,6.48],[38,5.475],[39,4.107],[40,2.695],[41,1.576],[42,0.793],[43,0.325],[44,0.142]]},{name:"MP回復",table:T.RG}]},
+{id:"efflorescence",name:"純潔の開花 (Efflorescence of Purity)",cat:"wand",stats:[{name:"INT",table:[[10,39.666],[11,45.976],[12,8.614],[13,3.854],[14,1.476],[15,0.414]]},{name:"MP回復",table:[[0,40],[1,15],[2,25],[3,15],[4,5]]},{name:"MP",table:[[0,25],[34,5],[35,7],[36,15],[37,19],[38,15],[39,7],[40,5],[41,2]]}]},
+{id:"soul_eater",name:"ソウルイーター (Soul Eater)",cat:"wand",stats:[{name:"INT",table:WI(9)},{name:"MP",table:[[32,0.279],[33,0.653],[34,1.575],[35,3.155],[36,5.408],[37,8.212],[38,10.951],[39,12.924],[40,13.686],[41,12.924],[42,10.951],[43,8.212],[44,5.408],[45,3.155],[46,1.575],[47,0.653],[48,0.279]]},{name:"MP回復",table:[[0,3.817],[1,11.01],[2,21.698],[3,26.95],[4,21.698],[5,11.01],[6,3.294],[7,0.523]]}]},
+{id:"lizard_armor",name:"リザードレザーアーマー (Lizard Leather Armor)",cat:"armor",stats:[{name:"雷耐性",table:T.RE},{name:"HP",table:[[6,0.279],[7,0.653],[8,1.575],[9,3.155],[10,5.408],[11,8.212],[12,10.951],[13,12.924],[14,13.686],[15,12.924],[16,10.951],[17,8.212],[18,5.408],[19,3.155],[20,1.575],[21,0.653],[22,0.279]]}]},
+{id:"charmed_robe",name:"チャームドローブ (Charmed Robe)",cat:"armor",stats:[{name:"HP",table:[[0,89.995],[5,0.022],[7,0.091],[9,0.27],[11,0.618],[13,1.098],[15,1.559],[17,1.799],[19,1.725],[21,1.342],[23,0.843],[25,0.421],[27,0.165],[29,0.052]]},{name:"MP",table:[[0,50.045],[13,0.113],[15,0.452],[17,1.372],[19,3.097],[21,5.455],[23,7.749],[25,9.013],[27,8.579],[29,6.693],[31,4.225],[33,2.118],[35,0.82],[37,0.269]]}]},
+{id:"blackskull",name:"ブラックスカルアーマー (Blackskull Armor)",cat:"armor",stats:[{name:"STR",table:[[1,75.57],[2,24.43]]},{name:"HP",table:[[20,2.074],[21,13.995],[22,33.931],[23,33.931],[24,13.995],[25,2.074]]},{name:"属性耐性",table:[[3,75.57],[4,24.43]]}]},
+{id:"yeti_armor",name:"頑丈なイエティアーマー (Sturdy Yeti Armor)",cat:"armor",stats:[{name:"HP",table:[[12,0.279],[13,0.653],[14,1.575],[15,3.155],[16,5.408],[17,8.212],[18,10.951],[19,12.924],[20,13.686],[21,12.924],[22,10.951],[23,8.212],[24,5.408],[25,3.155],[26,1.575],[27,0.653],[28,0.279]]},{name:"氷耐性",table:T.RE}]},
+{id:"crystal_robe",name:"クリスタルローブ (Crystal Robe)",cat:"armor",stats:[{name:"MP回復",table:[[1,75.57],[2,24.43]]},{name:"MP",table:[[20,0.366],[21,0.537],[22,1.07],[23,1.891],[24,3.029],[25,4.497],[26,6.139],[27,7.794],[28,9.223],[29,10.213],[30,10.482],[31,10.213],[32,9.223],[33,7.794],[34,6.139],[35,4.497],[36,3.029],[37,1.891],[38,1.07],[39,0.537],[40,0.366]]},{name:"HP",table:[[18,0.578],[19,2.202],[20,6.141],[21,12.285],[22,18.342],[23,20.904],[24,18.342],[25,12.285],[26,6.141],[27,2.202],[28,0.578]]}]},
+{id:"highguard",name:"ハイガードアーマー (Highguard Armor)",cat:"armor",stats:[{name:"HP",table:[[13,0.218],[14,0.302],[15,0.59],[16,1.041],[17,1.697],[18,2.544],[19,3.621],[20,4.818],[21,6.093],[22,7.277],[23,8.303],[24,8.924],[25,9.144],[26,8.924],[27,8.303],[28,7.277],[29,6.093],[30,4.818],[31,3.621],[32,2.544],[33,1.697],[34,1.041],[35,0.59],[36,0.302],[37,0.218]]},{name:"氷耐性",table:T.RE}]},
+{id:"oatwill",name:"オートウィルの軽鎧 (Oatwill's Light Armor)",cat:"armor",stats:[{name:"クリティカル",table:[[0,41.139],[1,50.862],[2,7.596],[3,0.403]]},{name:"HP",table:[[15,0.232],[16,0.742],[17,2.033],[18,4.452],[19,7.891],[20,11.759],[21,14.848],[22,16.086],[23,14.848],[24,11.759],[25,7.891],[26,4.452],[27,2.033],[28,0.742],[29,0.232]]}]},
+{id:"monk_robe",name:"モンクローブ (Monk's Robe)",cat:"armor",stats:[{name:"MP",table:[[23,0.397],[24,0.998],[25,2.453],[26,4.832],[27,8.056],[28,11.474],[29,14.196],[30,15.188],[31,14.196],[32,11.474],[33,8.056],[34,4.832],[35,2.453],[36,0.998],[37,0.397]]},{name:"HP",table:[[20,0.352],[21,1.221],[22,3.425],[23,7.25],[24,12.159],[25,16.48],[26,18.226],[27,16.48],[28,12.159],[29,7.25],[30,3.425],[31,1.221],[32,0.352]]}]},
+{id:"scale_armor",name:"スケイルアーマー (Scale Armor)",cat:"armor",stats:[{name:"HP",table:[[25,0.381],[26,2.24],[27,7.585],[28,16.29],[29,23.504],[30,23.504],[31,16.29],[32,7.585],[33,2.24],[34,0.381]]},{name:"HP回復",table:[[1,75.57],[2,24.43]]}]},
+{id:"scout_jerkin",name:"スカウトジャーキン (Scout Jerkin)",cat:"armor",stats:[{name:"HP",table:[[27,0.443],[28,6.21],[29,24.476],[30,37.742],[31,24.476],[32,6.21],[33,0.443]]},{name:"MP回復",table:[[1,75.57],[2,24.43]]}]},
+{id:"sage_robe",name:"セイジローブ (Sage's Robe)",cat:"armor",stats:[{name:"HP",table:[[28,0.336],[29,0.804],[30,1.942],[31,3.887],[32,6.574],[33,9.752],[34,12.529],[35,14.176],[36,14.176],[37,12.529],[38,9.752],[39,6.574],[40,3.887],[41,1.942],[42,0.804],[43,0.336]]},{name:"MP",table:[[23,0.451],[24,1.622],[25,4.551],[26,9.444],[27,15.048],[28,18.884],[29,18.884],[30,15.048],[31,9.444],[32,4.551],[33,1.622],[34,0.451]]},{name:"MP回復",table:[[2,75.57],[3,24.43]]}]},
+{id:"steel_armor",name:"スチールアーマー (Steel Armor)",cat:"armor",stats:[{name:"HP",table:[[31,0.775],[32,3.063],[33,8.414],[34,16.012],[35,21.736],[36,21.736],[37,16.012],[38,8.414],[39,3.063],[40,0.775]]},{name:"火耐性",table:[[7,1.09],[8,4.396],[9,11.728],[10,20.507],[11,24.558],[12,20.507],[13,11.728],[14,4.396],[15,1.09]]}]},
+{id:"dezoruba_tunic",name:"デゾルバのチュニック (Dezoruba's Tunic)",cat:"armor",stats:[{name:"HP",table:[[32,1.225],[33,8.245],[34,23.82],[35,33.42],[36,23.82],[37,8.245],[38,1.225]]},{name:"属性耐性",table:[[6,1.225],[7,8.245],[8,23.82],[9,33.42],[10,23.82],[11,8.245],[12,1.225]]}]},
+{id:"silence_robe",name:"沈黙のローブ (Robe Of Silence)",cat:"armor",stats:[{name:"MP",table:[[33,0.357],[34,0.533],[35,1.062],[36,1.874],[37,3.043],[38,4.519],[39,6.171],[40,7.809],[41,9.203],[42,10.142],[43,10.574],[44,10.142],[45,9.203],[46,7.809],[47,6.171],[48,4.519],[49,3.043],[50,1.874],[51,1.062],[52,0.533],[53,0.357]]},{name:"HP",table:[[26,0.279],[27,0.653],[28,1.575],[29,3.155],[30,5.408],[31,8.212],[32,10.951],[33,12.924],[34,13.686],[35,12.924],[36,10.951],[37,8.212],[38,5.408],[39,3.155],[40,1.575],[41,0.653],[42,0.279]]},{name:"MP回復",table:[[2,75.57],[3,24.43]]}]},
+{id:"darksteel_ar",name:"ダークスチールアーマー (Darksteel Armor)",cat:"armor",stats:[{name:"HP",table:[[37,0.337],[38,0.798],[39,1.945],[40,3.906],[41,6.578],[42,9.74],[43,12.518],[44,14.178],[45,14.178],[46,12.518],[47,9.74],[48,6.578],[49,3.906],[50,1.945],[51,0.798],[52,0.337]]},{name:"属性耐性",table:[[7,0.012],[8,0.55],[9,6.187],[10,24.317],[11,37.868],[12,24.317],[13,6.187],[14,0.55],[15,0.012]]}]},
+{id:"warlord_ar",name:"ウォーロードアーマー (Warlord Armor)",cat:"armor",stats:[{name:"HP",table:[[46,0.523],[47,3.294],[48,11.01],[49,21.698],[50,26.95],[51,21.698],[52,11.01],[53,3.294],[54,0.523]]},{name:"属性耐性",table:T.RA}]},
+{id:"wyvern_tunic",name:"ワイバーンチュニック (Wyvern Tunic)",cat:"armor",stats:[{name:"HP",table:[[36,1.567],[37,22.903],[38,51.06],[39,22.903],[40,1.567]]},{name:"属性耐性",table:T.RA}]},
+{id:"scholars_gown",name:"スカラーズガウン (Scholar's Gown)",cat:"armor",stats:[{name:"HP",table:[[33,1.567],[34,22.903],[35,51.06],[36,22.903],[37,1.567]]},{name:"MP",table:[[46,0.523],[47,3.294],[48,11.01],[49,21.698],[50,26.95],[51,21.698],[52,11.01],[53,3.294],[54,0.523]]},{name:"MP回復",table:[[0,1.567],[1,22.903],[2,51.06],[3,22.903],[4,
+1.567]]}]},
+{id:"wt_bark",name:"世界樹の樹皮鎧 (World Tree Bark Armor)",cat:"armor",stats:[{name:"STR",table:T.WT},{name:"HP",table:[[42,0.279],[43,0.653],[44,1.575],[45,3.155],[46,5.408],[47,8.212],[48,10.951],[49,12.924],[50,13.686],[51,12.924],[52,10.951],[53,8.212],[54,5.408],[55,3.155],[56,1.575],[57,0.653],[58,0.279]]},{name:"火耐性",table:[[0,70.036],[13,0.474],[14,6.866],[15,15.284],[16,6.866],[17,0.474]]}]},
+{id:"wt_branch",name:"世界樹の枝鎧 (World Tree Branch Armor)",cat:"armor",stats:[{name:"クリティカル",table:T.WT},{name:"HP",table:[[26,0.523],[27,3.294],[28,11.01],[29,21.698],[30,26.95],[31,21.698],[32,11.01],[33,3.294],[34,0.523]]},{name:"火耐性",table:[[0,70.036],[10,0.474],[11,6.866],[12,15.284],[13,6.866],[14,0.474]]}]},
+{id:"wt_leaf",name:"世界樹の葉ローブ (World Tree Leaf Robe)",cat:"armor",stats:[{name:"INT",table:T.WT},{name:"HP",table:[[21,0.523],[22,3.294],[23,11.01],[24,21.698],[25,26.95],[26,21.698],[27,11.01],[28,3.294],[29,0.523]]},{name:"MP",table:[[0,70.085],[36,0.159],[37,0.987],[38,3.272],[39,6.495],[40,8.089],[41,6.495],[42,3.272],[43,0.987],[44,0.159]]}]},
+{id:"arbitrator",name:"調停者の鎧 (Arbitrator's Armor)",cat:"armor",stats:[{name:"STR",table:[[3,100]]},{name:"HP",table:[[72,0.279],[73,0.653],[74,1.575],[75,3.155],[76,5.408],[77,8.212],[78,10.951],[79,12.924],[80,13.686],[81,12.924],[82,10.951],[83,8.212],[84,5.408],[85,3.155],[86,1.575],[87,0.653],[88,0.279]]},{name:"火耐性",table:T.RF}]},
+{id:"catcher",name:"捕獲者の軽鎧 (Catcher's Light Armor)",cat:"armor",stats:[{name:"クリティカル",table:[[3,100]]},{name:"HP",table:[[52,0.279],[53,0.653],[54,1.575],[55,3.155],[56,5.408],[57,8.212],[58,10.951],[59,12.924],[60,13.686],[61,12.924],[62,10.951],[63,8.212],[64,5.408],[65,3.155],[66,1.575],[67,0.653],[68,0.279]]},{name:"火耐性",table:T.RF}]},
+{id:"historian",name:"歴史家の経帷子 (Historian's Shroud)",cat:"armor",stats:[{name:"INT",table:[[3,100]]},{name:"HP",table:[[61,0.523],[62,3.294],[63,11.01],[64,21.698],[65,26.95],[66,21.698],[67,11.01],[68,3.294],[69,0.523]]},{name:"MP",table:[[76,0.523],[77,3.294],[78,11.01],[79,21.698],[80,26.95],[81,21.698],[82,11.01],[83,3.294],[84,0.523]]}]},
+{id:"lighthouse",name:"灯台のローブ (Lighthouse Robe)",cat:"armor",stats:[{name:"HP",table:[[14,0.276],[15,19.01],[16,61.428],[17,19.01],[18,0.276]]},{name:"STR",table:[[0,12.25],[1,75.5],[2,12.25]]},{name:"INT",table:[[0,12.25],[1,75.5],[2,12.25]]}]},
+{id:"combat_robe",name:"コンバットローブ (Combat Robe)",cat:"armor",stats:[{name:"HP",table:[[9,0.523],[10,3.294],[11,11.01],[12,21.698],[13,26.95],[14,21.698],[15,11.01],[16,3.294],[17,0.523]]},{name:"HP回復",table:[[2,100]]}]},
+{id:"lightning_robe",name:"ライトニングローブ (Lightning Robe)",cat:"armor",stats:[{name:"HP",table:[[17,1.225],[18,8.245],[19,23.82],[20,33.42],[21,23.82],[22,8.245],[23,1.225]]},{name:"クリティカル",table:[[0,41.542],[1,50.862],[2,7.596]]}]},
+{id:"bitter_cold",name:"極寒のローブ (Bitter Cold Robe)",cat:"armor",stats:[{name:"HP",table:[[28,1.567],[29,22.903],[30,51.06],[31,22.903],[32,1.567]]},{name:"STR",table:[[0,40],[2,2.31],[3,55.38],[4,2.31]]}]},
+{id:"thules_robe",name:"トゥーレのローブ (Thule's Robe)",cat:"armor",stats:[{name:"HP",table:[[35,2.705],[36,23.647],[37,47.296],[38,23.647],[39,2.705]]},{name:"INT",table:[[0,40],[2,2.31],[3,55.38],[4,2.31]]}]},
+{id:"oblivion_robe",name:"忘却のローブ (Oblivion Robe)",cat:"armor",stats:[{name:"HP",table:[[36,1.567],[37,22.903],[38,51.06],[39,22.903],[40,1.567]]},{name:"属性耐性",table:T.RA}]},
+{id:"wt_robe",name:"世界樹のローブ (World Tree Robe)",cat:"armor",stats:[{name:"HP",table:[[26,0.523],[27,3.294],[28,11.01],[29,21.698],[30,26.95],[31,21.698],[32,11.01],[33,3.294],[34,0.523]]},{name:"クリティカル",table:T.WT}]},
+{id:"apex_road",name:"エイペックスロード (Apex Road)",cat:"armor",stats:[{name:"HP",table:[[52,0.279],[53,0.653],[54,1.575],[55,3.155],[56,5.408],[57,8.212],[58,10.951],[59,12.924],[60,13.686],[61,12.924],[62,10.951],[63,8.212],[64,5.408],[65,3.155],[66,1.575],[67,0.653],[68,0.279]]},{name:"クリティカル",table:[[3,100]]},{name:"火耐性",table:T.RF}]}
+];
+const catSel=document.getElementById("catSel"),qInp=document.getElementById("qInp"),itmSel=document.getElementById("itmSel"),mCnt=document.getElementById("mCnt"),rGrid=document.getElementById("rGrid"),rtWrap=document.getElementById("rtWrap"),rtCont=document.getElementById("rtCont"),sConds=document.getElementById("sConds"),fx=document.getElementById("fx");
+let tot=0,god=0,high=0,sTimer=null,fTimer=null;
+function popItems(){
+const c=catSel.value,q=qInp.value.trim().toLowerCase();
+const flt=ITEMS.filter(i=>(c==="all"?true:c==="weapons"?i.cat!=="armor":i.cat===c)&&(!q||i.name.toLowerCase().includes(q)));
+mCnt.textContent=flt.length;const prev=itmSel.value;itmSel.innerHTML="";
+if(!flt.length){const o=document.createElement("option");o.value="";o.textContent="一致なし";itmSel.appendChild(o);}
+else{flt.forEach(i=>{const o=document.createElement("option");o.value=i.id;o.textContent=i.name;itmSel.appendChild(o);});if(flt.some(i=>i.id===prev))itmSel.value=prev;}
+onItm();
+}
+const getItm=()=>ITEMS.find(i=>i.id===itmSel.value)||null;
+function onItm(){stopSnp();renderRt();renderSnp();}
+function renderRt(){
+const it=getItm();if(!it){rtCont.innerHTML="";return;}
+rtCont.innerHTML=it.stats.map(s=><div class="rgrp"><h4>${s.name}</h4><div class="rchips">${s.table.map(([v,p])=>+v: {p}%).join("")}</div></div>).join("");
+}
+function renderSnp(){
+const it=getItm();sConds.innerHTML="";document.getElementById("sStat").textContent="";if(!it)return;
+it.stats.forEach((s,idx)=>{
+const d=document.createElement("div");d.className="citem";
+d.innerHTML=<span>${s.name} 目標</span><select class="ssel" data-i="${idx}">${s.table.map(([v])=>{v===0?"指定なし":"+ "+v+" 以上"}).join("")}</select>;
+sConds.appendChild(d);
+});
+document.querySelectorAll(".ssel").forEach(e=>e.addEventListener("change",updProb));updProb();
+}
+function updProb(){
+const it=getItm();if(!it)return;let p=1;
+document.querySelectorAll(".ssel").forEach(e=>{
+const t=it.stats[Number(e.dataset.i)].table,m=Number(e.value),tw=t.reduce((a,r)=>a+r[1],0),pw=t.filter(r=>r[0]>=m).reduce((a,r)=>a+r[1],0);
+p*=(pw/tw);
+});
+const pc=p*100;
+document.getElementById("tProb").textContent=pc===100?"100%":pc<0.0001?pc.toExponential(2)+"%":pc.toFixed(4)+"%";
+document.getElementById("tExp").textContent=p<=0?"不可能":約 ${Math.round(1/p).toLocaleString()} 回;
+}
+function roll(it){
+let cp=1,mh=0,hh=0;
+const rs=it.stats.map(s=>{
+const tw=s.table.reduce((a,r)=>a+r[1],0);let r=Math.random()tw,ch=s.table[s.table.length-1];
+for(const row of s.table){if(r<row[1]){ch=row;break;}r-=row[1];}
+const[v,pr]=ch,ap=(pr/tw)100;cp=(pr/tw);
+const mv=Math.max(...s.table.map(x=>x[0])),sm=s.table.length>1?s.table[s.table.length-2][0]:mv;
+const im=v===mv&&v>0&&ap<50,ih=v>=sm&&v>0&&ap<20;
+if(im)mh++;if(ih)hh++;return{name:s.name,val:v,isMax:im};
+});
+let tier="normal";
+if(mh>=2||(mh===1&&cp<0.0005)||cp<0.0001)tier="god";
+else if(mh>=1||hh>=2||cp<0.005)tier="high";
+return{item:it,rs,cp,tier};
+}
+function addCard(res,snp=false,att=0){
+tot++;if(res.tier==="god")god++;if(res.tier==="high")high++;
+document.getElementById("cTot").textContent=tot.toLocaleString();
+document.getElementById("cGod").textContent=god.toLocaleString();
+document.getElementById("cHigh").textContent=high.toLocaleString();
+const c=document.createElement("div");c.className=rcard ${res.tier==="god"?"god":res.tier==="high"?"high":""};
+let bg=res.tier==="god"?<span class="badge bg-god">★ 神引き ★</span>:res.tier==="high"?<span class="badge bg-high">◆ 大当たり</span>:<span class="badge bg-nrm">通常</span>;
+if(snp)bg+=<span class="badge bg-snp">🎯 ${att.toLocaleString()}回目</span>;
+const ln=res.rs.map(s=><div class="sline"><span>${s.name}</span><span class="sval ${s.val===0?"zero":s.isMax?"max":""}">${s.val===0?"付与なし":"+ "+s.val+(s.isMax?" [MAX]":"")}</span></div>).join("");
+const pc=res.cp100;
+c.innerHTML=${bg}<div class="ititle">${res.item.name}</div>${ln}<div class="pnote">出現率: ${pc<0.0001?pc.toExponential(2)+"%":pc.toFixed(4)+"%"}</div>;
+rGrid.prepend(c);while(rGrid.children.length>50)rGrid.removeChild(rGrid.lastChild);
+}
+function trigFx(best,title=null){
+if(!best)return;
+playSnd(best.tier);
+if(!document.getElementById("fxOn").checked||(best.tier==="normal"&&!title))return;
+clearTimeout(fTimer);fx.className="";
+const b=document.getElementById("cban"),sub=document.getElementById("csub"),mn=document.getElementById("cmain"),dt=document.getElementById("cdet");
+const sm=best.rs.filter(s=>s.val>0).map(s=>${s.name}+${s.val}).join(" / ")||"オプションなし";
+if(best.tier==="god"){b.className="cutin c-god";sub.textContent="★ MIRACLE ENCHANT ★";mn.textContent=title||"神引き確定！";dt.textContent=${best.item.name}【${sm}】;void fx.offsetWidth;fx.classList.add("ag");}
+else{b.className="cutin c-high";sub.textContent="◆ RARE OPTION ◆";mn.textContent=title||"大当たり！";dt.textContent=${best.item.name}【${sm}】;void fx.offsetWidth;fx.classList.add("ah");}
+fTimer=setTimeout(()=>fx.className="",1400);
+}
+function doPull(n){
+const it=getItm();if(!it)return;let best=null;const rk={normal:0,high:1,god:2};
+for(let i=0;i<n;i++){const r=roll(it);addCard(r);if(!best||rk[r.tier]>rk[best.tier])best=r;}
+trigFx(best);
+}
+function startSnp(){
+const it=getItm();if(!it||sTimer)return;
+const tg=Array.from(document.querySelectorAll(".ssel")).map(e=>({i:Number(e.dataset.i),m:Number(e.value)}));
+let att=0;const LIM=100000;
+document.getElementById("sStart").style.display="none";document.getElementById("sStop").style.display="inline-block";
+document.getElementById("p1").disabled=true;document.getElementById("p10").disabled=true;
+const st=document.getElementById("sStat");
+function step(){
+for(let k=0;k<1000;k++){
+att++;const r=roll(it);
+if(tg.every(t=>r.rs[t.i].val>=t.m)){
+addCard(r,true,att);st.textContent=🎉 ${att.toLocaleString()} 回目で達成！;
+trigFx(r.tier==="normal"?{...r,tier:"high"}:r,🎯 ${att.toLocaleString()}回目で達成！);stopSnp();return;
+}
+if(att>=LIM){tot+=att;document.getElementById("cTot").textContent=tot.toLocaleString();addCard(r);st.textContent="⚠️ 10万回上限に到達しました";stopSnp();return;}
+}
+tot+=1000;document.getElementById("cTot").textContent=tot.toLocaleString();st.textContent=⏳ 鑑定中... ${att.toLocaleString()} 回;sTimer=requestAnimationFrame(step);
+}
+sTimer=requestAnimationFrame(step);
+}
+function stopSnp(){if(sTimer){cancelAnimationFrame(sTimer);sTimer=null;}document.getElementById("sStart").style.display="inline-block";document.getElementById("sStop").style.display="none";document.getElementById("p1").disabled=false;document.getElementById("p10").disabled=false;}
+catSel.addEventListener("change",popItems);qInp.addEventListener("input",popItems);itmSel.addEventListener("change",onItm);
+document.getElementById("p1").addEventListener("click",()=>doPull(1));document.getElementById("p10").addEventListener("click",()=>doPull(10));
+document.getElementById("sStart").addEventListener("click",startSnp);document.getElementById("sStop").addEventListener("click",()=>{stopSnp();document.getElementById("sStat").textContent="⏹️ 中断しました";});
+document.getElementById("tRate").addEventListener("click",()=>rtWrap.classList.toggle("open"));
+document.getElementById("rst").addEventListener("click",()=>{stopSnp();rGrid.innerHTML="";tot=0;god=0;high=0;document.getElementById("cTot").textContent="0";document.getElementById("cGod").textContent="0";document.getElementById("cHigh").textContent="0";document.getElementById("sStat").textContent="";});
+popItems();
