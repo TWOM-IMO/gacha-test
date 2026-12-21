@@ -247,8 +247,7 @@ const ITEMS=[
 {id:"apex_road",name:"エイペックスロード (Apex Road)",cat:"armor",stats:[{name:"HP",table:[[52,0.279],[53,0.653],[54,1.575],[55,3.155],[56,5.408],[57,8.212],[58,10.951],[59,12.924],[60,13.686],[61,12.924],[62,10.951],[63,8.212],[64,5.408],[65,3.155],[66,1.575],[67,0.653],[68,0.279]]},{name:"クリティカル",table:[[3,100]]},{name:"火耐性",table:T.RF}]}
 ];
 
-### Part 3 / 3（ガチャ抽選・狙い撃ち・演出プログラム）
-```html
+
 const catSel=document.getElementById("catSel"),qInp=document.getElementById("qInp"),itmSel=document.getElementById("itmSel"),mCnt=document.getElementById("mCnt"),rGrid=document.getElementById("rGrid"),rtWrap=document.getElementById("rtWrap"),rtCont=document.getElementById("rtCont"),sConds=document.getElementById("sConds"),fx=document.getElementById("fx");
 let tot=0,god=0,high=0,sTimer=null,fTimer=null;
 function popItems(){
