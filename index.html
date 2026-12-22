@@ -94,6 +94,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 <div class="rtwrap" id="rtWrap"><hr style="border-color:var(--bd);margin:12px 0"><div id="rtCont"></div></div>
 </div>
+<div class="panel" style="border-color:#38bdf8">
+  <div style="font-weight:bold;font-size:.95rem;color:#38bdf8;margin-bottom:8px">💎 コスト計算機（再設定の古書・プラチナム換算）</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end">
+    <div><label>鑑定回数（回）</label><input type="number" id="calcCnt" min="0" value="1" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--sub);color:#fff"></div>
+    <div><label>1回あたりの古書（個）</label><input type="number" id="calcBook" min="0" value="15" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--sub);color:#fff"></div>
+    <div><label>古書1個の単価（Plt）</label><input type="number" id="calcPlt" min="0" value="610" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--sub);color:#fff"></div>
+    <div style="background:var(--sub);padding:9px 12px;border-radius:8px;border:1px solid var(--bd);text-align:right">
+      <span style="font-size:.75rem;color:var(--mut);display:block">必要古書数 / 合計プラチナム</span>
+      <strong id="calcRes" style="font-size:1.05rem;color:#38bdf8">15個 / 9,150 Plt</strong>
+    </div>
+  </div>
+  <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <span style="font-size:.78rem;color:var(--mut)">※48紫武器＝古書15個 / 48青武器＝古書6個 に自動設定</span>
+    <button type="button" id="syncTotBtn" class="b-sec" style="padding:6px 12px;font-size:.8rem">現在の総鑑定回数を反映</button>
+  </div>
+</div>
 <div class="panel"><div style="font-weight:bold;margin-bottom:4px">鑑定履歴（最新50件）</div><div class="rgrid" id="rGrid"></div></div>
 </div>
 <script>
@@ -353,6 +369,35 @@ document.getElementById("p1").addEventListener("click",()=>doPull(1));document.g
 document.getElementById("sStart").addEventListener("click",startSnp);document.getElementById("sStop").addEventListener("click",()=>{stopSnp();document.getElementById("sStat").textContent="⏹️ 中断しました";});
 document.getElementById("tRate").addEventListener("click",()=>rtWrap.classList.toggle("open"));
 document.getElementById("rst").addEventListener("click",()=>{stopSnp();rGrid.innerHTML="";tot=0;god=0;high=0;document.getElementById("cTot").textContent="0";document.getElementById("cGod").textContent="0";document.getElementById("cHigh").textContent="0";document.getElementById("sStat").textContent="";});
+const HEROIC_48 = ["inquisition", "eternity", "fail_not", "soul_eater"];
+const RARE_48   = ["oblivion_edge", "abyssal", "corrupted_purity", "efflorescence"];
+const RARE_BOOKS = 6;
+function updCalc(){
+  const c=Math.max(0,Number(document.getElementById("calcCnt").value)||0);
+  const b=Math.max(0,Number(document.getElementById("calcBook").value)||0);
+  const p=Math.max(0,Number(document.getElementById("calcPlt").value)||0);
+  const books=c*b, plts=books*p;
+  document.getElementById("calcRes").textContent=`${books.toLocaleString()}個 / ${plts.toLocaleString()} Plt`;
+}
+["calcCnt","calcBook","calcPlt"].forEach(id=>document.getElementById(id).addEventListener("input",updCalc));
+document.getElementById("syncTotBtn").addEventListener("click",()=>{
+  document.getElementById("calcCnt").value=tot;
+  updCalc();
+});
+function applyPresetCost(){
+  const id = itmSel.value;
+  if(HEROIC_48.includes(id)){
+    document.getElementById("calcBook").value = 15;
+    document.getElementById("calcPlt").value = 610;
+  }else if(RARE_48.includes(id)){
+    document.getElementById("calcBook").value = RARE_BOOKS;
+    document.getElementById("calcPlt").value = 610;
+  }
+  updCalc();
+}
+itmSel.addEventListener("change", applyPresetCost);
+catSel.addEventListener("change", applyPresetCost);
+qInp.addEventListener("input", applyPresetCost);
 popItems();
 </script>
 </body>
